@@ -4,6 +4,19 @@
 Release notes
 =============
 
+3.19.0 (2026-11-29)
+-------------------
+
+Changed
+*******
+-  ``Genius.search_song()`` searches with the developer API
+   (``api.genius.com/search``) first and falls back to the public API's
+   searches only when that finds no match. A search Genius rejects with a 4xx,
+   such as a Cloudflare 403 on the public API, is skipped instead of raised,
+   so ``search_song()`` keeps working when the public API is blocked. If every
+   search is rejected, the first error is raised. In rare cases the developer
+   API may pick a different song than the public search did.
+
 3.18.1 (2026-11-18)
 -------------------
 
